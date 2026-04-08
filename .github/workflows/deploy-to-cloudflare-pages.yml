@@ -21,5 +21,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 413172d4e6de520be835b0db63d32be1
-          projectName: lead-gen-website
-          command: pages deploy --branch=main ./
+          command: pages deploy lead-gen-website --branch=main ./
