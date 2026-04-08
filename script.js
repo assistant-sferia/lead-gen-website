@@ -1,7 +1,7 @@
 const SUPABASE_URL = 'https://dupbxtxecjowzawmtkwz.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1YnB4dHhlY2pvd3phd210a3d6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MzU3OTkyMywiZXhwIjoyMDg5MTU1OTIzfQ.H0DFybpSbFOn_EC0wdih9q-Tezwsw3S-8Wwc3J8UWCw'; // Replace with your actual anon key
 
-const supabase = Supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 document.addEventListener('DOMContentLoaded', () => {
     const leadForm = document.getElementById('leadForm');
@@ -31,8 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
             formStatus.style.color = 'green';
             leadForm.reset();
         } catch (error) {
-            console.error('Erreur lors de l'envoi du formulaire:', error.message);
-            formStatus.textContent = 'Erreur lors de l'envoi. Veuillez réessayer.';
+            console.error('Erreur lors de l\'envoi du formulaire:', error.message);
+            formStatus.textContent = 'Erreur lors de l\'envoi. Veuillez réessayer.';
             formStatus.style.color = 'red';
         }
     });
